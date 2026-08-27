@@ -14,3 +14,19 @@ Confira a URL remota (`git remote -v`) — geralmente é usuário ou nome do rep
 
 ## GitHub Actions: erro de permissão ao commitar workflow
 O Personal Access Token precisa do scope `workflow` além de `repo`.
+
+## Fundamentus: timeout ou indisponibilidade
+
+O coletor de ações depende da tabela pública do Fundamentus. Se o log mostrar
+`ConnectTimeout` ou `Falha ao ler a tabela pública de ações`, espere alguns
+minutos e execute novamente **Actions → Weekly FII Screener → Run workflow**.
+
+O pipeline não deve ser forçado a salvar um snapshot parcial. O deploy do
+dashboard ainda pode concluir quando os testes passarem, preservando a última
+versão válida do site.
+
+## Dashboard mostra data antiga
+
+Confira se `docs/data/index.json` inclui o snapshot mais recente. Em caso de
+conflito, reconstrua o índice a partir dos arquivos `docs/data/YYYY-MM-DD.json`
+e faça um novo deploy.

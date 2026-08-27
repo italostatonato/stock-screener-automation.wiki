@@ -1,31 +1,34 @@
-# Stock Screener Automation — Wiki
+# Radar Semanal
 
-Screener automático de FIIs e Ações brasileiras, com filtro adaptativo por quartis, rodando diariamente via GitHub Actions.
+Boletim quantitativo de ações e FIIs brasileiros. O projeto usa dados públicos,
+score multifatorial, histórico, backtest e modelos de Machine Learning em modo
+sombra para apoiar análise — não constitui recomendação de investimento.
 
-## 📑 Páginas
+## Visão geral
+
+- **FIIs:** Fundsexplorer, coletado via Selenium.
+- **Ações:** tabela pública do Fundamentus, sem conta ou token.
+- **Ranking:** Top 20 de FIIs e Top 20 de ações após filtros fixos e quartis.
+- **Dashboard:** rankings, recorrência, indicadores, benchmarks, backtests e ML.
+- **Dados:** snapshots incrementais, Parquet, Excel e JSON leve para o site.
+
+## Execução e resultado
+
+O workflow **Weekly FII Screener** roda toda segunda-feira às 08h BRT
+(`0 11 * * 1`) e também pode ser iniciado em **Actions → Weekly FII Screener →
+Run workflow**.
+
+Os resultados ficam no [dashboard](https://italostatonato.github.io/stock-screener-automation/),
+nos artefatos da execução e, quando rodado localmente com
+`SCREENER_EXCEL_OUTPUT_DIR`, em uma pasta sincronizada escolhida pelo usuário.
+
+## Páginas
 
 - [[Como Funciona]]
+- [[Dashboard]]
 - [[Metodologia de Filtros]]
+- [[Modelos ML]]
 - [[Configuração (config.yaml)]]
 - [[Fontes de Dados]]
 - [[Como Rodar Localmente]]
 - [[Troubleshooting]]
-
-## 🚀 Visão Geral
-
-O projeto coleta dados de FIIs (Fundsexplorer) e Ações BR (Investsite), aplica um filtro em duas camadas (fixo + quartil móvel), e gera um Excel formatado com:
-
-- **Recomendações** — Top 20 FIIs e Top 20 Ações
-- **Indicadores** — IPCA, Selic, IGP-M, câmbio
-- **Premissas** — metodologia e critérios usados
-- **Bases Completas** — todos os ativos com status de elegibilidade
-- **Gráficos** — distribuições visuais dos indicadores-chave
-
-## ⏰ Execução
-
-Roda automaticamente todo dia útil às 09:00 BRT via GitHub Actions. Também pode ser disparado manualmente em **Actions → Daily FII Screener → Run workflow**.
-
-## 📥 Onde pegar o resultado
-
-- **Artefato no GitHub**: aba Actions → última execução → seção Artifacts
-- **OneDrive local** (apenas quando rodado localmente): `Tabelas Acoes/Recomendacoes/`

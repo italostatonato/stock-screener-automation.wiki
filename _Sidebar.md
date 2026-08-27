@@ -1,0 +1,10 @@
+[[Home|Radar Semanal]]
+
+- [[Como Funciona]]
+- [[Dashboard]]
+- [[Metodologia de Filtros]]
+- [[Modelos ML]]
+- [[Configuração (config.yaml)]]
+- [[Fontes de Dados]]
+- [[Como Rodar Localmente]]
+- [[Troubleshooting]]
