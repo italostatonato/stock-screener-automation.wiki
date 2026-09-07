@@ -1,6 +1,7 @@
 # Como Rodar Localmente
 
-## Pré-requisitos
+Revisado em 07/09/2026. Use Git, Python 3.11 ou superior e Chrome para coletar
+FIIs. Node.js permite executar os testes JavaScript do simulador.
 
 ```bash
 git clone https://github.com/italostatonato/stock-screener-automation.git
@@ -8,34 +9,39 @@ cd stock-screener-automation
 python -m venv .venv
 ```
 
-No Windows:
+No Windows/PowerShell:
 
 ```powershell
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-## Executar
+No Linux/macOS:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Execução
+
+Na raiz do projeto:
 
 ```bash
 python main.py
-```
-
-## O que esperar
-
-- A duração varia com as fontes públicas; FIIs usam Selenium e ações usam a
-  tabela pública do Fundamentus.
-- Gera Excel em `data/output/Top20_Ranking_YYYY-MM-DD.xlsx`
-- Atualiza lake, históricos Parquet, carteira e JSON do dashboard.
-- Copia o Excel apenas se `SCREENER_EXCEL_OUTPUT_DIR` estiver definido.
-- Logs salvos em `logs/YYYY-MM-DD.log`
-
-Depois da execução, rode:
-
-```bash
 python scripts/healthcheck_data.py
-pytest tests/ -v
+python -m pytest tests/ -v
 python -m http.server 8000 --directory docs
 ```
 
-Abra `http://localhost:8000/` para ver o dashboard local.
+Abra [localhost:8000](http://localhost:8000/). O pipeline gera Excel em
+`data/output/Top20_Ranking_YYYY-MM-DD.xlsx`, logs em `logs/`, lake,
+históricos, modelos e JSON do dashboard. A data usa `America/Sao_Paulo`.
+
+Se `paths.local_input_file` existir, esse Excel substitui a coleta de FIIs.
+Ações usam Fundamentus por padrão, sem token. Para entrega opcional do Excel,
+defina `SCREENER_EXCEL_OUTPUT_DIR` na máquina local antes da execução.
+
+`main.py` e o healthcheck escrevem dados; não são comandos de inspeção passiva.
+Antes de reprocessar, siga as instruções de backup e reconstrução em
+[Operação e troubleshooting](https://github.com/italostatonato/stock-screener-automation/wiki/Troubleshooting).
