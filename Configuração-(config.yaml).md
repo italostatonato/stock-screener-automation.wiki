@@ -1,6 +1,6 @@
 # Configuração (config.yaml)
 
-Revisado em 15/09/2026 contra
+Revisado em 10/12/2026 contra
 [config.yaml](https://github.com/italostatonato/stock-screener-automation/blob/main/config.yaml).
 
 ## Seções
@@ -8,9 +8,11 @@ Revisado em 15/09/2026 contra
 - `paths`: diretórios relativos de entrada, saída, histórico e logs;
   arquivo local de FIIs e destino opcional da entrega.
 - `scraper`: fontes, URLs, timeouts, retries e parâmetros das alternativas.
-  O padrão é `acoes_source: fundamentus`; timeout de 30 segundos e duas
-  novas tentativas para essa fonte. `fundamentus_retry_delay: 15` define
-  as esperas de 15s e 30s, com teto de 120s.
+  O padrão é `acoes_source: fundamentus`; `fundamentus_connect_timeout: 10`
+  limita a conexão, e `fundamentus_timeout: 30` limita a resposta.
+  `fundamentus_retries: 4` permite até cinco tentativas para falhas transitórias.
+  `fundamentus_retry_delay: 30` define esperas de 30/60/120/120s.
+  HTTP 403/404, TLS inválido e tabela ilegível não são repetidos.
 - `filters`: pisos de FIIs e `top_n`; a subseção `acoes` controla ações.
 - `columns`: colunas percentuais, monetárias, inteiras e numéricas simples
   usadas para normalizar os FIIs.
@@ -20,10 +22,10 @@ perfis híbridos e cron ficam no código ou no workflow.
 
 ## Cadência
 
-A coleta é agendada para segunda-feira às 10h de Brasília no workflow;
+A coleta é agendada para segunda-feira às 10h07 de Brasília no workflow;
 `config.yaml` não agenda a execução. Cotações da alternativa brapi são
 consultadas a cada execução, enquanto seus fundamentos usam cache de 30 dias.
-A revisão documental de segunda-feira às 12h é uma automação separada.
+As contingências da coleta são às 10h17 e 11h17 de Brasília. A revisão documental é independente.
 
 ## Pisos atuais
 
@@ -54,3 +56,5 @@ para um arquivo local existente.
 
 Veja [Metodologia de Filtros](https://github.com/italostatonato/stock-screener-automation/wiki/Metodologia-de-Filtros)
 para fatores, critérios e interpretação do score.
+
+O arquivamento bruto na nuvem é ativado pelo workflow com as variáveis descritas no [guia de operação](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md). Nenhuma chave privada é configurada no runner.

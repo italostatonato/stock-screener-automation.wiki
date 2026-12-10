@@ -1,12 +1,29 @@
 # Metodologia de Filtros
 
-Revisado em 15/09/2026 contra `config.yaml`, `src/scorer.py`,
+Revisado em 10/12/2026 contra `config.yaml`, `src/scorer.py`,
 `src/filters.py`, `src/scraper.py`, `src/market_data.py` e `src/benchmark.py`.
+
+[Guia canônico de metodologia](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/METHODOLOGY.md).
+
+## Explicação no painel
+
+A aba Comece Aqui reúne a explicação do score e as informações do projeto.
+A tabela didática ordena os DYs 2%, 3%, 4%, 5%, 6%, 7%, 8%, 9%, 10% e 12%.
+O Ativo H tem DY de 9%, fica na 8ª posição entre 10 valores conhecidos e recebe
+8 / 10 × 100 = 80 pontos. A nota de cada linha confere com o scorer.
+Com o grupo 2%, 3%, 4%, 5%, 9%, 10%, 11%, 12%, 13% e 14%, o mesmo DY de 9%
+fica na 5ª posição e recebe 50 pontos. Sem empates, o menor DY recebe 100/N,
+não zero; a inversão dos indicadores menor-é-melhor pode produzir zero.
+No P/VPA, a 3ª posição entre 10 valores gera 100 − 30 = 70 pontos. As sete notas fictícias
+80, 70, 60, 50, 90, 40 e 100 somam 490; a média é 70,0.
+Empates usam posições médias; ausência recebe 50 com peso 1/7 preservado.
+O score é calculado antes da elegibilidade; os filtros não acrescentam pontos.
+Uma nota de 70 não representa retorno, chance de lucro ou percentil final 70.
 
 ## Frequência e indicadores
 
 O screener coleta semanalmente, com início agendado para segunda-feira às
-10h de Brasília, e permite acionamento manual. As datas dos snapshots registram
+10h07 de Brasília, e permite acionamento manual. As datas dos snapshots registram
 as execuções. Liquidez diária, CDI diário e variações em 24h mantêm a frequência
 da métrica de origem; não indicam atualização diária dos rankings.
 
